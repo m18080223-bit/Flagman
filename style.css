@@ -1,0 +1,6 @@
+.header-row{
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+}
+
