@@ -1,42 +1,435 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
 </head>
 <body>
-    <div>
-        <img class="flagman" src="img/ny_header_bg_2026.BdInfMtH.png">
-    </div>
-    <div>
-        <img class="flegmen" src="img/ny_logo_2026.CDOJB7yS.svg">
-    </div>
-    <header>
-        <nav>
-            <ul>
-                <li><a href="#">❤Акції</a></li>
-                <li><a href="#">%Розпродаж</a></li>
-                <li><a href="#">®️Бренди</a></li>
-                <li><a href="#">📍Магазини</a></li>
-                <li><a href="#">📱Контакти</a></li>
-                <li><a href="#">0 800 303-355</a></li>
+    <div class="top-banner">
+        <img class="flagman" src="img/ny_header_bg_2026.BdInfMtH.png" alt="Фон">
+        <a href="index.html">
+            <img src="img/ny_logo_2026.CDOJB7yS.svg" alt="Flagman" class="flegmen">
+        </a>
+        <header class="top-nav">
+            <nav>
+                <ul>
+                    <li><a class="nav-promo" href="#">❤ Акції</a></li>
+                    <li><a class="nav-sale" href="#">% Розпродаж</a></li>
+                    <li><a href="#">®️ Бренди</a></li>
+                    <li><a href="#">😀 Клієнтам</a></li>
+                    <li><a href="#">🏠 Компанія</a></li>
+                    <li><a href="#">📍 Магазини</a></li>
+                    <li><a href="#">✉️ Контакти</a></li>
+                    <li><a href="#">📱 0 800 303-355</a></li>
+                </ul>
+            </nav>
+        </header>
+        <div class="lang-switcher">
+            <button type="button" class="lang-btn" id="langBtn" aria-expanded="false">
+              <span class="ua-flag"></span>
+              <span id="langLabel">UA</span>
+              <span class="lang-arrow">⌄</span>
+            </button>
+          
+            <ul class="lang-dropdown" id="langDropdown">
+              <li data-lang="UA">UA</li>
+              <li data-lang="RU">RU</li>
             </ul>
-        </nav>
-    </header>
-    <div class="pered-body">
-        <img src="img/23cfc-forrest-thermos-1400x450.jpg">
+          </div>
     </div>
-    <div class="header-row">
-        <h1>Новинки</h1>
-        <a href="">Всі товари  ➔</a>
-    </div>
+    <div class="sub-header">
+        <div class="sub-header__inner">
+          <button type="button" class="catalog-btn">
+            <span class="catalog-burger">☰</span>
+            <span>Каталог товарів</span>
+          </button>
+      
+          <form class="search-box" onsubmit="return false;">
+            <input type="text" class="search-input" placeholder="Пошук товарів">
+            <button type="submit" class="search-btn" aria-label="Пошук">🔍</button>
+          </form>
+      
+          <div class="user-actions">
+            <a href="#" class="login-link">
+              <span class="user-icon">👤</span>
+              <span>Увійти</span>
+            </a>
+            <a href="#" class="icon-action" title="Порівняння" aria-label="Порівняння">⚖</a>
+            <a href="#" class="icon-action" title="Обране" aria-label="Обране">♡</a>
+            <a href="#" class="icon-action" title="Кошик" aria-label="Кошик">🛒</a>
+          </div>
+        </div>
+      </div>
     <div>
-        <img class="dadko" src="img/ni_slide_novelties_winter_2027.jpg">
+        <img class="banner" src="img/23cfc-forrest-thermos-1400x450.jpg">
     </div>
-    
-
+    <section class="novelties-section">
+        <div class="novelties-box">
+          <div class="novelties-header">
+            <h2 class="novelties-title">Новинки</h2>
+            <a href="#" class="novelties-all-link">Всі товари &gt;</a>
+          </div>
+      
+          <div class="novelties-content">
+            <a href="#" class="novelties-banner">
+              <img src="img/ni_slide_novelties_winter_2027.jpg" alt="Зимові новинки сезону">
+            </a>
+      
+            <div class="novelties-table-wrap"></div>
+          </div>
+        </div>
+    </section>
+    <section class="picked-section">
+        <div class="picked-box">
+          <h2 class="picked-title">Підібрали спеціально для Вас</h2>
+          <div class="picked-products">
+            <!-- Сюди згодом додам картки товарів -->
+          </div>
+        </div>
+    </section>
+    <section class="trophy-section">
+        <div class="trophy-box">
+          <div class="trophy-header">
+            <h2 class="trophy-title">Злови свій трофей</h2>
+            <a href="#" class="trophy-all-link">Всі види риб &gt;</a>
+          </div>
+      
+          <div class="trophy-items">
+            <a href="#" class="trophy-card">
+              <div class="trophy-card-left">
+                <span class="trophy-name">Щука</span>
+                <span class="trophy-btn">→</span>
+              </div>
+              <img src="img/1bbae-schuka.webp" alt="Щука" class="trophy-img">
+            </a>
+      
+            <a href="#" class="trophy-card">
+              <div class="trophy-card-left">
+                <span class="trophy-name">Карась</span>
+                <span class="trophy-btn">→</span>
+              </div>
+              <img src="img/454a1-karas.webp" alt="Карась" class="trophy-img">
+            </a>
+      
+            <a href="#" class="trophy-card">
+              <div class="trophy-card-left">
+                <span class="trophy-name">Короп</span>
+                <span class="trophy-btn">→</span>
+              </div>
+              <img src="img/df64b-korop.webp" alt="Короп" class="trophy-img">
+            </a>
+          </div>
+        </div>
+    </section>
+    <section class="discounts-section">
+        <div class="discounts-box">
+          <div class="discounts-header">
+            <h2 class="discounts-title">Знижки</h2>
+            <a href="#" class="discounts-all-link">Всі товари &gt;</a>
+          </div>
+      
+          <div class="discounts-content">
+            <div class="discounts-table-wrap"></div>
+      
+            <a href="#" class="discounts-banner">
+              <img src="img/ni_slide_discounts_winter_2027.jpg" alt="Зимові знижки">
+            </a>
+          </div>
+        </div>
+    </section>
+    <section class="categories-section">
+        <div class="categories-box">
+          <h2 class="categories-title">Популярні категорії</h2>
+      
+          <div class="categories-grid">
+            <a href="#" class="category-card">
+              <img src="img/d3c20-zimove-osnaschennya.webp" alt="Зимове оснащення">
+              <span class="category-name">Зимове оснащення</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/1b520-spiningovi-vudilischa.webp" alt="Спінінгові вудилища">
+              <span class="category-name">Спінінгові вудилища</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/434c6-spiningovi-kotushki.webp" alt="Спінінгові котушки">
+              <span class="category-name">Спінінгові котушки</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/90f42-fiderni-vudilischa.webp" alt="Фідерні вудилища">
+              <span class="category-name">Фідерні вудилища</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/bf402-fiderni-kotushki.webp" alt="Фідерні котушки">
+              <span class="category-name">Фідерні котушки</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/e8b78-koropovi-vudilischa.webp" alt="Коропові вудилища">
+              <span class="category-name">Коропові вудилища</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/5e694-koropovi-kotushki.webp" alt="Коропові котушки">
+              <span class="category-name">Коропові котушки</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/24de9-zhilki-volosin.webp" alt="Жилки, волосінь">
+              <span class="category-name">Жилки, волосінь</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/ce56b-odyag-vzuttya-ekipiruvannya (1).webp" alt="Одяг, взуття, екіпірування">
+              <span class="category-name">Одяг, взуття, екіпірування</span>
+            </a>
+      
+            <a href="#" class="category-card">
+              <img src="img/f13ef-turizm-kemping.webp" alt="Туризм, кемпінг">
+              <span class="category-name">Туризм, кемпінг</span>
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="hits-section">
+        <div class="hits-box">
+          <div class="hits-header">
+            <h2 class="hits-title">Хіт продажів</h2>
+            <a href="#" class="hits-all-link">Всі товари &gt;</a>
+          </div>
+      
+          <div class="hits-content">
+            <a href="#" class="hits-banner">
+              <img src="img/ni_slide_hits_winter_2027.jpg" alt="Хіти зимової риболовлі">
+            </a>
+      
+            <div class="hits-table-wrap"></div>
+          </div>
+        </div>
+      </section>
+      <section class="brands-section">
+        <div class="brands-box">
+          <div class="brands-header">
+            <h2 class="brands-title">Власні торгові марки</h2>
+            <a href="#" class="brands-all-link">Всі бренди &gt;</a>
+          </div>
+      
+          <div class="brands-grid">
+            <a href="#" class="brand-card">
+              <img src="img/9012b-flagman_logo.svg" alt="Flagman">
+            </a>
+      
+            <a href="#" class="brand-card">
+              <img src="img/0899e-carp_pro_logo.svg" alt="Carp Pro">
+            </a>
+      
+            <a href="#" class="brand-card">
+              <img src="img/b1206-azura_logo.svg" alt="Azura">
+            </a>
+      
+            <a href="#" class="brand-card">
+              <img src="img/b48b6-forrest_logo.svg" alt="Forrest">
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="about-section">
+        <div class="about-box">
+          <h2 class="about-title">Риболовля – наше спільне захоплення</h2>
+      
+          <div class="about-grid">
+            <div class="about-card">
+              <img src="img/9f410-poruch.svg" alt="Ми завжди поруч" class="about-icon">
+              <h3 class="about-card-title">Ми завжди поруч</h3>
+              <p class="about-card-text">Завдяки 60 магазинам по Україні та швидкій доставці ми завжди поруч із вами.</p>
+            </div>
+      
+            <div class="about-card">
+              <img src="img/3bf9d-turbota.svg" alt="Турбота про ваш гаманець" class="about-icon">
+              <h3 class="about-card-title">Турбота про ваш гаманець</h3>
+              <p class="about-card-text">Програма лояльності Flagman — вигідні покупки та до 15% знижки.</p>
+            </div>
+      
+            <div class="about-card">
+              <img src="img/99a3b-meta.svg" alt="Спільна мета" class="about-icon">
+              <h3 class="about-card-title">Спільна мета</h3>
+              <p class="about-card-text">Ми створюємо культуру риболовлі, розвиваємо Flagman Kids та еко-ініціативи</p>
+            </div>
+      
+            <div class="about-card">
+              <img src="img/74588-yakist.svg" alt="Якість продукції" class="about-icon">
+              <h3 class="about-card-title">Якість продукції</h3>
+              <p class="about-card-text">Товари обираються та тестуються рибалками для рибалок.</p>
+            </div>
+      
+            <div class="about-card">
+              <img src="img/27564-tovari.svg" alt="Товари власного виробництва" class="about-icon">
+              <h3 class="about-card-title">Товари власного виробництва</h3>
+              <p class="about-card-text">Наші унікальні товари створені рибалками для справжніх ентузіастів</p>
+            </div>
+      
+            <div class="about-card">
+              <img src="img/166d5-dovira.svg" alt="25 років довіри" class="about-icon">
+              <h3 class="about-card-title">25 років довіри</h3>
+              <p class="about-card-text">Ми здобули довіру тисяч рибалок та маємо рекордний магазин на 1567 м².</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="insta-section">
+        <div class="insta-box">
+          <div class="insta-top">
+            <div class="insta-left">
+              <h2 class="insta-title">Наш Instagram</h2>
+              <a href="#" class="insta-badge">
+                <span class="insta-badge-icon">📷</span>
+                <span>@flagman_ukraine</span>
+              </a>
+            </div>
+      
+            <div class="insta-socials">
+              <a href="#" class="social-link" aria-label="Facebook">f</a>
+              <a href="#" class="social-link" aria-label="YouTube">▶</a>
+              <a href="#" class="social-link" aria-label="TikTok">♪</a>
+              <a href="#" class="social-link" aria-label="Telegram">✈</a>
+            </div>
+          </div>
+      
+          <div class="insta-grid">
+            <a href="#" class="insta-card">
+              <img src="img/945607408_1463120799312815_4397995080128883453_n.jpg" alt="Instagram пост 1">
+            </a>
+      
+            <a href="#" class="insta-card">
+              <img src="img/945910139_18612217378065625_7744412169062795416_n.jpg" alt="Instagram пост 2">
+            </a>
+      
+            <a href="#" class="insta-card">
+              <img src="img/946094025_18612213259065625_2922820894186229403_n.jpg" alt="Instagram пост 3">
+            </a>
+      
+            <a href="#" class="insta-card">
+              <img src="img/950557765_18612382606065625_1680574305052229682_n.jpg" alt="Instagram пост 4">
+            </a>
+      
+            <a href="#" class="insta-card">
+              <img src="img/952266916_18612480772065625_6004389966404069937_n.jpg" alt="Instagram пост 5">
+            </a>
+      
+            <a href="#" class="insta-card">
+              <img src="img/946735022_18612580450065625_4535539548159903279_n.jpg" alt="Instagram пост 6">
+            </a>
+      
+            <a href="#" class="insta-card">
+              <img src="img/961574830_18614670490065625_1179145248565382524_n.jpg" alt="Instagram пост 7">
+            </a>
+          </div>
+        </div>
+      </section>
+      <section class="subscribe-section">
+        <div class="subscribe-box">
+          <img src="img/3230959860967ca32dfb92586cba6447.webp" alt="Рибалка біля водойми" class="subscribe-bg">
+      
+          <div class="subscribe-card">
+            <h2 class="subscribe-title">Будь в курсі!</h2>
+            <p class="subscribe-subtitle">Отримуй першим товари за вигідними цінами та новини</p>
+      
+            <form class="subscribe-form" action="#" method="post">
+              <input
+                type="email"
+                class="subscribe-input"
+                placeholder="Введіть ваш email"
+                aria-label="Введіть ваш email"
+                required
+              >
+              <button type="submit" class="subscribe-btn">Підписатись</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <footer class="footer-section">
+        <div class="footer-box">
+          <div class="footer-grid">
+            <div class="footer-brand-col">
+              <a href="#" class="footer-logo">FLAGMAN</a>
+      
+              <div class="footer-social-block">
+                <div class="footer-label">Ми у соцмережах:</div>
+                <div class="footer-socials">
+                  <a href="#" class="footer-soc-btn" aria-label="Facebook">f</a>
+                  <a href="#" class="footer-soc-btn" aria-label="YouTube">▶</a>
+                  <a href="#" class="footer-soc-btn" aria-label="Instagram">◎</a>
+                  <a href="#" class="footer-soc-btn" aria-label="TikTok">♪</a>
+                  <a href="#" class="footer-soc-btn" aria-label="Telegram">✈</a>
+                </div>
+              </div>
+      
+              <div class="footer-apps-block">
+                <div class="footer-label">Flagman у додатках:</div>
+                <div class="footer-apps">
+                  <a href="#" class="footer-app-btn">▶ Google Play</a>
+                  <a href="#" class="footer-app-btn"> App Store</a>
+                </div>
+              </div>
+            </div>
+      
+            <div class="footer-col">
+              <h3 class="footer-col-title">Клієнтам</h3>
+              <ul class="footer-list">
+                <li><a href="#">Оплата і доставка</a></li>
+                <li><a href="#">Програма лояльності</a></li>
+                <li><a href="#">Інформативні відгуки</a></li>
+                <li><a href="#">Магазини</a></li>
+                <li><a href="#">Акції</a></li>
+                <li><a href="#">Бренди</a></li>
+                <li><a href="#">Гарантія</a></li>
+                <li><a href="#">Каталоги</a></li>
+              </ul>
+            </div>
+      
+            <div class="footer-col">
+              <h3 class="footer-col-title">Компанія</h3>
+              <ul class="footer-list">
+                <li><a href="#">Контакти</a></li>
+                <li><a href="#">Сервісний центр</a></li>
+                <li><a href="#">Оптовим покупцям</a></li>
+                <li><a href="#">Новини</a></li>
+                <li><a href="#">Flagman TV</a></li>
+                <li><a href="#">Рибальський клуб</a></li>
+                <li><a href="#">Вакансії</a></li>
+              </ul>
+            </div>
+      
+            <div class="footer-contacts-col">
+              <a href="tel:0800303355" class="footer-phone">0 800 303 355</a>
+              <div class="footer-phone-note">Безкоштовно по Україні</div>
+              <div class="footer-schedule">
+                <div>Пн - Пт: 09:00—18:00</div>
+                <div>Сб: 09:00—17:00</div>
+              </div>
+              <a href="#" class="footer-callback">Замовити консультацію &gt;</a>
+            </div>
+          </div>
+      
+          <div class="footer-bottom">
+            <div class="footer-copy">© 2001—2026 Інтернет-магазин риболовних снастей Flagman</div>
+            <div class="footer-legal">
+              <a href="#">Політика конфіденційності</a>
+              <a href="#">Угода користувача</a>
+              <a href="#">Політика безпеки</a>
+            </div>
+          </div>
+        </div>
+      </footer>
 </body>
 </html>
