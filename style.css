@@ -3,6 +3,9 @@ body{
     padding: 0;
     font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
 }
+.banner{
+  width: 100%;
+}
 .top-banner{
     position: relative;
     width: 100%;
@@ -1228,20 +1231,19 @@ body{
     }
   }
   :root {
-    --footer-max-w: 1320px;
-    --footer-margin: 24px auto 32px;
+    --footer-inner-max-w: 1320px;
+    --footer-margin-top: 24px;
     --footer-pad-x: 16px;
-    --footer-radius: 12px;
-    --footer-box-pad: 32px 28px 22px;
+    --footer-box-pad: 32px 0 22px;
   
     --footer-bg-start: #0f2942;
     --footer-bg-mid: #1d4ed8;
     --footer-bg-end: #38bdf8;
-    --footer-overlay: rgba(10, 25, 47, 0.45);
+    --footer-overlay: rgba(10, 25, 47, 0.35);
   
     --footer-text: #ffffff;
-    --footer-text-soft: rgba(255, 255, 255, 0.85);
-    --footer-border: rgba(255, 255, 255, 0.25);
+    --footer-text-soft: rgba(255, 255, 255, 0.88);
+    --footer-border: rgba(255, 255, 255, 0.28);
     --footer-btn-bg: rgba(255, 255, 255, 0.16);
     --footer-btn-bg-hover: rgba(255, 255, 255, 0.28);
   
@@ -1250,29 +1252,32 @@ body{
   }
   
   .footer-section {
-    max-width: var(--footer-max-w);
-    margin: var(--footer-margin);
-    padding: 0 var(--footer-pad-x);
-  }
-  
-  .footer-box {
-    position: relative;
-    padding: var(--footer-box-pad);
-    border-radius: var(--footer-radius);
-    overflow: hidden;
+    width: 100%;
+    margin: var(--footer-margin-top) 0 0;
+    border-radius: 0;
     color: var(--footer-text);
     background:
       linear-gradient(var(--footer-overlay), var(--footer-overlay)),
       linear-gradient(135deg, var(--footer-bg-start) 0%, var(--footer-bg-mid) 55%, var(--footer-bg-end) 100%);
   }
   
-  /* Якщо захочеш поставити фонову картинку з папки img, розкоментуй два рядки нижче:
-  .footer-box {
+  /* Якщо хочеш поставити зимову картинку на весь футер без заокруглень, розкоментуй цей блок:
+  .footer-section {
     background:
       linear-gradient(var(--footer-overlay), var(--footer-overlay)),
       url("img/footer-winter-bg.jpg") center / cover no-repeat;
   }
   */
+  
+  .footer-box {
+    max-width: var(--footer-inner-max-w);
+    margin: 0 auto;
+    padding: var(--footer-box-pad);
+    padding-left: var(--footer-pad-x);
+    padding-right: var(--footer-pad-x);
+    border-radius: 0;
+    background: transparent;
+  }
   
   .footer-grid {
     display: grid;
@@ -1339,7 +1344,7 @@ body{
     align-items: center;
     gap: 6px;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 6px;
     border: 1px solid var(--footer-border);
     background-color: var(--footer-btn-bg);
     color: var(--footer-text);
@@ -1415,3 +1420,44 @@ body{
   .footer-callback:hover {
     text-decoration: underline;
   }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+    padding-top: 16px;
+    border-top: 1px solid var(--footer-border);
+    font-size: 12px;
+    color: var(--footer-text-soft);
+  }
+  
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .footer-legal a {
+    color: var(--footer-text-soft);
+    text-decoration: none;
+  }
+  
+  .footer-legal a:hover {
+    color: var(--footer-text);
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 960px) {
+    .footer-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 560px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  
