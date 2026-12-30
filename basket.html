@@ -7,22 +7,37 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="basket-page">
-  <div class="basket-modal">
+  <div class="basket-modal" role="dialog" aria-modal="true" aria-labelledby="basket-title">
     <div class="basket-header">
-      <h1 class="basket-title">Кошик</h1>
+      <h1 id="basket-title" class="basket-title">Кошик</h1>
       <a href="index.html" class="basket-close" aria-label="Закрити кошик">&times;</a>
     </div>
 
     <div class="basket-body">
-      <div class="basket-icon-circle">
-        <span class="basket-icon-emoji" aria-hidden="true">🛒</span>
+      <div id="basket-items" class="basket-items"></div>
+
+      <div id="basket-footer" class="basket-footer" hidden>
+        <div class="basket-total-row">
+          <span>Разом:</span>
+          <strong id="basket-total">0 грн</strong>
+        </div>
+        <div class="basket-actions">
+          <button type="button" id="basket-clear" class="basket-clear-btn">Очистити кошик</button>
+          <a href="index.html" class="basket-continue-link">Продовжити покупки</a>
+        </div>
       </div>
 
-      <h2 class="basket-empty-title">Ваш кошик наразі порожній</h2>
-      <p class="basket-empty-text">Але ви завжди можете це змінити!</p>
-
-      <a href="index.html" class="basket-shop-btn">До покупок</a>
+      <div id="basket-empty" class="basket-empty">
+        <div class="basket-icon-circle">
+          <span class="basket-icon-emoji" aria-hidden="true">🧺</span>
+        </div>
+        <h2 class="basket-empty-title">Ваш кошик наразі порожній</h2>
+        <p class="basket-empty-text">Але ви завжди можете це змінити!</p>
+        <a href="index.html" class="basket-shop-btn">До покупок</a>
+      </div>
     </div>
   </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

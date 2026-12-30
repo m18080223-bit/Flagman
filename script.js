@@ -90,3 +90,76 @@ document.addEventListener('DOMContentLoaded', () => {
     renderSlide(0);
     startAutoplay();
   });
+  const BASKET_KEY = "flagman_basket_v1";
+
+function getBasket() {
+  try {
+    return JSON.parse(localStorage.getItem(BASKET_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveBasket(items) {
+  localStorage.setItem(BASKET_KEY, JSON.stringify(items));
+  updateCartBadge(items);
+}
+
+function updateCartBadge(items = getBasket()) {
+  const totalQty = items.reduce((sum, item) => sum + item.qty, 0);
+  const cartLink = document.querySelector(".header-cart-link", ".header-cart-link");
+  if (!cartLink) return;
+
+  let badge = cartLink.querySelector(".cart-count-badge");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.className = "cart-count-badge";
+    cartLink.appendChild(badge); 
+  }
+  badge.textContent = totalQty;
+  badge.hidden = totalQty === 0;
+}
+
+function addToBasket(product) {
+  const items = getBasket();
+  const existing = items.find((item) => item.id === product.id);
+
+  if (existing) {
+    existing.qty += 1;
+  } else {
+    items.push({ ...product, qty: 1 });
+  }
+  saveBasket(items);
+}
+
+// Слухаємо клік по будь-якій "тєлєжці" на сторінці
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(
+    ".product-cart-btn, .discount-cart-btn, .hit-cart-btn, .picked-cart-btn"
+  );
+  if (!btn) return;
+
+  e.preventDefault();
+  e.stopPropagation();
+
+  const card = btn.closest("article");
+  const titleEl = card?.querySelector(
+    ".product-title, .discount-title-link, .hit-title-link, .picked-title-link"
+  );
+  const priceEl = card?.querySelector(
+    ".product-price, .discount-price, .hit-price, .picked-price"
+  );
+  const imgEl = card?.querySelector("img");
+  const title = btn.dataset.title || titleEl?.textContent?.trim() || "Товар";
+  const priceText = btn.dataset.price || priceEl?.textContent || "0";
+  const price = Number(priceText.replace(/\s+/g, "").replace(/[^\d.]/g, "")) || 0;
+  const img = btn.dataset.img || imgEl?.getAttribute("src") || "";
+  const id = btn.dataset.id || `${title}-${price}`;
+
+  addToBasket({ id, title, price, img });
+
+  // Коротке зелене підсвічування, що товар додано
+  btn.classList.add("is-added");
+  setTimeout(() => btn.classList.remove("is-added"), 500);
+  
+});

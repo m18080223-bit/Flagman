@@ -274,6 +274,10 @@ body{
   .icon-action:hover {
     opacity: 0.85;
   }
+  .header-card-link,
+  .header-cart-link {
+    position: relative;
+  }
   
   :root {
     --hero-max-w: 1320px;
